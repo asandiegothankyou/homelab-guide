@@ -42,4 +42,5 @@ sudo ufw allow from <subnet> to any port <port> proto tcp
 | Plex stops hardware transcoding | A graphics card disabled the iGPU | Remove the card, then turn the setting back on in Plex |
 | HTTPS errors during OS install | A dead CMOS battery reset the clock | Replace it and set the time |
 | Won't boot after a RAM swap | ECC stick in a board without ECC support | Remove it |
+| A 433 MHz sensor vanishes after a battery change | Many pick a new ID when they restart | Point Home Assistant at the new ID |
 | Hot drives, quiet fans | The fan follows CPU temperature only | Fix airflow first, then fan control |

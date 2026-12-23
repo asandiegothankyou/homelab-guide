@@ -22,6 +22,7 @@ hobby that got out of hand. Ports are the ones I use on the host.
 | 3 | InfluxDB | 8086 | Bridge | SSD | Long-term sensor history |
 | 3 | Grafana | 3000 | Bridge | SSD | Graphs from InfluxDB |
 | 3 | Mosquitto | 1883 | Bridge | SSD | Sensor messages for Home Assistant |
+| 3 | rtl_433 | none | On the host | n/a | Reads 433 MHz sensors from the [SDR](hardware.md#radio-sdr) |
 | 3 | Forgejo | 3030, 2222 | Bridge | SSD | Private Git |
 | 3 | Homebox | 3100 | Bridge | SSD | Home inventory |
 | 3 | changedetection.io | 5000 | Bridge | SSD | Watches web pages |
@@ -49,4 +50,5 @@ Cockpit (9090) runs on both nodes for host admin.
 | Plex, Immich | NFS mounts |
 | Immich | Postgres, Valkey |
 | Grafana | InfluxDB |
+| 433 MHz sensors in Home Assistant | SDR, rtl_433, Mosquitto |
 | Vaultwarden | HTTPS from Tailscale |

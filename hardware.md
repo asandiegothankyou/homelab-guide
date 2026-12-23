@@ -48,3 +48,19 @@ explains the rest of this document.
 On the 790, the BIOS sets fan speed from CPU temperature and ignores the drives.
 A service adjusts the fan from drive temperature instead, using the
 `dell_smm_hwmon` driver. Fixing the airflow helped more than the software did.
+
+## Radio (SDR)
+
+Optional. A USB software-defined radio on the compute node picks up cheap
+wireless temperature and humidity sensors, with no hub or vendor app.
+
+```mermaid
+flowchart LR
+  sensors[433 MHz sensors] -.->|radio| sdr[USB SDR] --> rtl[rtl_433] --> mqtt[Mosquitto] --> ha[Home Assistant]
+```
+
+| Item | Detail |
+|---|---|
+| Dongle | Nooelec NESDR SMArt v5 (RTL2838, R820T tuner). Expect $20–30 |
+| Antenna | Telescoping whip, 15–20 cm for 433 MHz |
+| Limit | One program and one band at a time. A second job needs a second dongle |
