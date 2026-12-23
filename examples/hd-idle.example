@@ -1,0 +1,4 @@
+# Storage box: /etc/default/hd-idle (sudo apt install hd-idle)
+# -i 0 leaves every drive alone unless named. Times are in seconds.
+START_HD_IDLE=true
+HD_IDLE_OPTS="-i 0 -a /dev/disk/by-id/ata-YOUR_DRIVE -i 1800 -l /var/log/hd-idle.log"

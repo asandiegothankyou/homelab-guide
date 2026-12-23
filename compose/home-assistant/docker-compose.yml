@@ -1,0 +1,11 @@
+# Host networking lets it discover devices. Runs on port 8123.
+# Behind a proxy, also set http.trusted_proxies in configuration.yaml.
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    network_mode: host
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped

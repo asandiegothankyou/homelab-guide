@@ -1,0 +1,14 @@
+# Admin page is on port 81. Set the admin account on first visit.
+services:
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx-proxy-manager
+    ports:
+      # Bound to one address so Tailscale can use 443 on its own.
+      - "${LAN_IP}:80:80"
+      - "${LAN_IP}:443:443"
+      - "${LAN_IP}:81:81"
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    restart: unless-stopped

@@ -1,0 +1,6 @@
+# Compute box: mount NFS shares when first used, not at boot.
+192.168.1.11:/mnt/media  /mnt/media  nfs  _netdev,x-systemd.automount,x-systemd.idle-timeout=600,x-systemd.mount-timeout=30  0 0
+192.168.1.11:/mnt/files  /mnt/files  nfs  _netdev,x-systemd.automount,x-systemd.idle-timeout=600,x-systemd.mount-timeout=30  0 0
+
+# Storage box: mount by UUID (find it with: lsblk -f).
+# UUID=your-uuid-here  /mnt/media  ext4  defaults,nofail  0 2

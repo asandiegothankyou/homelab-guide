@@ -1,0 +1,39 @@
+# Pi-hole for ad blocking and local names, with Unbound as its resolver.
+services:
+  pihole:
+    image: pihole/pihole:2026.11.0
+    container_name: pihole
+    hostname: pihole
+    environment:
+      TZ: ${TZ}
+      FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD}
+      FTLCONF_dns_listeningMode: ALL
+      FTLCONF_dns_upstreams: 10.53.53.2
+    volumes:
+      - ./etc-pihole:/etc/pihole
+    ports:
+      # Binding to the LAN address avoids a clash with Ubuntu's own
+      # resolver, which already holds port 53 on 127.0.0.53.
+      - "${LAN_IP}:53:53/tcp"
+      - "${LAN_IP}:53:53/udp"
+      - "8081:80/tcp"
+    networks:
+      - default
+      - dns
+    depends_on:
+      - unbound
+    restart: unless-stopped
+
+  unbound:
+    image: klutchell/unbound:1.26.2
+    container_name: unbound
+    networks:
+      dns:
+        ipv4_address: 10.53.53.2
+    restart: unless-stopped
+
+networks:
+  dns:
+    ipam:
+      config:
+        - subnet: 10.53.53.0/24

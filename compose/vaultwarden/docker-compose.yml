@@ -1,0 +1,16 @@
+# Reachable only from the server itself. Give it HTTPS on your tailnet with:
+#   sudo tailscale serve --bg 8087
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    environment:
+      DOMAIN: ${DOMAIN}
+      # Set to true to create your account, then back to false.
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-false}
+      TZ: ${TZ}
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8087:80"
+    restart: unless-stopped
